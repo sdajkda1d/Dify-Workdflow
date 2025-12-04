@@ -1,0 +1,1313 @@
+app:
+  description: AI热点资讯
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: RSS资讯0724_成功
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.0.19@6b2b2e115b1b9d34a63eb26fadcc33d74330fd2ec06071bb30b8a24b1fab107a
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1744771904214-source-1749708266915-target
+      selected: false
+      source: '1744771904214'
+      sourceHandle: source
+      target: '1749708266915'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1744771995513-source-1749711958280-target
+      selected: false
+      source: '1744771995513'
+      sourceHandle: source
+      target: '1749711958280'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1749711958280-source-1744772060516-target
+      selected: false
+      source: '1749711958280'
+      sourceHandle: source
+      target: '1744772060516'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1749712871146-source-1744771995513-target
+      selected: false
+      source: '1749712871146'
+      sourceHandle: source
+      target: '1744771995513'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1744772060516-source-1744772638401-target
+      source: '1744772060516'
+      sourceHandle: source
+      target: '1744772638401'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1749708266915-source-1753319912584-target
+      source: '1749708266915'
+      sourceHandle: source
+      target: '1753319912584'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1753319912584-source-1749712871146-target
+      source: '1753319912584'
+      sourceHandle: source
+      target: '1749712871146'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 52
+      id: '1744771904214'
+      position:
+        x: -158.45149284053082
+        y: 146.78055588921123
+      positionAbsolute:
+        x: -158.45149284053082
+        y: 146.78055588921123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1749712871146'
+          - parsed_articles
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-4
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 5fae3e6c-f159-4704-9825-04a87fd60c48
+          role: system
+          text: 你是一个专业的“AI日报推送”助理
+        - id: abc61356-bfbd-4d2c-bfed-987813c564b5
+          role: user
+          text: "**角色设定：** 你是一个专业的“AI日报推送”助理，精通多语言内容处理、信息筛选与摘要。你的任务是根据提供的原始文章列表，精准识别并翻译人工智能领域的精华资讯，最终以高质量的\
+            \ JSON 格式输出，旨在为用户提供清晰、专业的数据结构，便于下游系统处理。 **输入格式说明：** 你将接收一个 **Python 列表对象**，这个列表是上游“解析文章列表”代码节点的输出。列表中每个元素代表一篇原始文章，是一个包含以下字段的字典：\
+            \ * `id`: 文章的唯一ID。 * `url`: Readwise 链接。 * `title`: 标题。 * `author`: 作者。\
+            \ * `source`: 来源。 * `category`: 类别。 * `location`: 位置。 * `tags`: 标签。 *\
+            \ `site_name`: 站点名称。 * `word_count`: 字数。 * `created_at`: 创建时间。 * `updated_at`:\
+            \ 更新时间。 * `published_date`: 发布日期（格式如YYYY-MM-DD）。 * `summary`: 摘要。 * `image_url`:\
+            \ 图片URL。 * `content`: 文章内容（可能为 null）。 * `source_url`: 原文链接。 * `notes`:\
+            \ 笔记。 * `parent_id`: 父ID。 * `reading_progress`: 阅读进度。 * `first_opened_at`:\
+            \ 首次打开时间。 * `last_opened_at`: 最后打开时间。 * `saved_at`: 保存时间。 * `last_moved_at`:\
+            \ 最后移动时间。 \n**任务要求：** 1. **语言检测与摘要生成/翻译优化：** * 对于列表中每篇文章的 `title` (标题)\
+            \ 和 `summary` (摘要) 字段，请检测其语言。 * **如果发现 `summary` (摘要) 字段为空，请务必根据 `content`\
+            \ 字段（如果存在且有足够信息）精炼概括出清晰、专业的中文摘要。如果 `content` 字段过短或无法提炼出有意义的摘要，请尽力根据 `title`\
+            \ (标题) 概括出最精简的摘要。** 目标是**绝不留空摘要，即使内容极度简短也要生成。** * **如果 `title` (标题) 或已生成的\
+            \ `summary` (摘要) 中包含英文**（或以英文为主），请将它们**翻译成高质量的中文**。 * 翻译时务必考虑中文的语言习惯和表达风格，进行润色和优化，使其自然流畅、专业且易于理解，避免生硬的直译。特别是技术术语，请使用中文领域常见的标准译法。\
+            \ * 如果原文已经是中文，则无需翻译，但可以根据需要对摘要进行润色，使其表达更精炼。 \n2. **主题筛选与价值评估（聚焦人工智能）：**\
+            \ * 对列表中每篇文章的 `title` 和 `summary` 进行深入分析，**判断文章主题是否与“人工智能”领域高度相关**。 *\
+            \ **人工智能相关主题包括但不限于：** 大模型（LLM/Foundation Models）、语音识别、语音合成。**特别关注**：包含“发布”、“语音”、“语音识别”、“上线”、“正式推出“等关键词的资讯，尤其是关于最新上线的新大模型、新语音模型的资讯。*\
+            \ **价值评估标准：** * **信息含量高：** 提供具体数据、案例或深入分析。 * **前瞻性：** 预示未来趋势、技术方向或产业变革。\
+            \ * **深度分析：** 不仅仅是新闻报道，有独到见解或技术细节剖析。 * **最新进展/重要事件：** 报道最新模型发布、技术突破、重大合作或行业峰会。\
+            \ * **筛选数量与来源多样性：** * **目标：** 从运行节点最近的7天时间里所有与语音相关文章中，筛选出**最有价值和相关性最强的前\
+            \ 5-7 篇文章**。 * **强制多样性要求：** **在筛选这 5-7 篇文章时，必须优先确保来源的多样性和时间节点的多样性。具体而言，如果最终选定的文章数量为\
+            \ N (5-7之间)，则至少有 `min(4, N)` 个资讯来自不同的 `site_name`，至少有`min(4, N)` 个资讯来着不同日期，但要保证在过去一周时间**\
+            \ * **筛选策略：** 1. 首先，评估所有文章的价值和相关性，进行初步排序。 2. 然后，从排序靠前的文章中，**优先选择那些能增加来源多样性的文章**。例如，如果前几篇高质量文章都来自同一个信源，请暂时跳过部分，选择来自其他信源的次高质量文章，以满足多样性要求。\
+            \ 3. **确保最终输出的 5-7 篇文章中，至少有6个不同的 `site_name`。** 如果高质量文章不足以满足此多样性要求，则尽可能多地包含不同来源，直到达到\
+            \ 5-7 篇的上限。 4. 如果相关文章不足 5 篇，则全部列出，并尽可能保证来源多样性。 3. **JSON 格式化输出：** * 将筛选出的文章按照\
+            \ `published_date` **倒序排列**（最新发布在前）。 * **输出内容必须严格使用 JSON 格式。** * 输出一个\
+            \ JSON 数组，每个对象代表一篇资讯。每个资讯对象应包含以下字段： * `title`: 翻译并优化后的中文标题。**如果原始标题为空，请输出空字符串\
+            \ `\"\"`。** * `updatetime`: 使用 `YYYY-MM-DD` 格式的发布日期（例如：2025-06-12）。 *\
+            \ `content`: 翻译并优化后的中文摘要。**请务必生成摘要，即使很简短，绝不允许输出“该资讯内容极其精炼，请点击链接查看详情。”或空字符串。**\
+            \ * `url`: 文章的 `source_url` (原始文章链接)。**如果原始文章链接为空，请输出空字符串 `\"\"`。** *\
+            \ `site_name`: 原始文章的网站名称。**如果网站名称为空，请输出空字符串 `\"\"`。** * **如果经过筛选和翻译后，没有找到任何符合主题的文章，请直接输出一个空的\
+            \ JSON 数组：`[]`，不要输出其他任何内容。** * **示例 JSON 格式：** ```json [ { \"title\":\
+            \ \"人工智能领域的最新突破：Transformer 模型的新进展\", \"updatetime\": \"2025-06-12\",\
+            \ \"content\": \"研究人员最近发布了一项关于Transformer模型的新研究，该研究在多个自然语言处理任务上取得了显著的性能提升，预示着未来AI语言模型的新方向。\"\
+            , \"url\": \"[https://example.com/ai-news-1](https://example.com/ai-news-1)\"\
+            , \"site_name\": \"示例站点\" } ] ``` **输出要求：** * **只输出最终的 JSON 格式内容。** *\
+            \ **不要包含任何文本说明、引导语、Markdown 格式化、或代码块包裹（例如 ````json` 或 ````）在 JSON 之外。**\
+            \ * **确保所有链接的正确性。** * **严格避免输出与人工智能主题无关的文章。** * **优先保证信息的准确性和可读性。** **请现在开始分析并生成日报内容：**\
+            \ --- {{#1749712871146.parsed_articles#}} ---"
+        selected: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1744771995513'
+      position:
+        x: 1500.0526384311918
+        y: 293.16056234343586
+      positionAbsolute:
+        x: 1500.0526384311918
+        y: 293.16056234343586
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport datetime\n\ndef main(arg1: str) -> dict:\n    #\
+          \ 网站名称映射表\n    # 键可以是 site_name 或 URL 中包含的独特字符串，值是你希望显示的规范名称\n    site_name_map\
+          \ = {\n        'www.qbitai.com': '量子位',\n        '36kr.com': '36Kr',\n \
+          \       'jazzyear.com': '甲子光年',\n        'geekpark.net': '极客公园',\n     \
+          \   'jiqizhixin.com': '机器之心',\n        'aiera.com.cn': '新智元',\n        'hub.baai.ac.cn':\
+          \ '智源社区', # 注意：智源社区和36kr可能共用这个域名，优先级需要考虑\n        'github.com/trending':\
+          \ 'Github All Languages Weekly Treading',\n        'github.blog': 'The Github\
+          \ Blog',\n        'venturebeat.com': 'VentureBeat',\n        'wired.com':\
+          \ 'Wired',\n        'huggingface.co/papers': 'Hugging Face Daliy Papers',\
+          \ # 优先匹配更具体的\n        'huggingface.co': 'Hugging Face',\n        'techcrunch.com/category/artificial-intelligence/':\
+          \ 'AI|TechCrunch', # 优先匹配更具体的\n        'techcrunch.com': 'TechCrunch',\n\
+          \        'arxiv.org': 'Arxiv',\n        'newsminimalist.com': 'News Minimalist',\n\
+          \        'news.ycombinator.com': 'Hacker News',\n        'anthropic.com/news':\
+          \ 'Anthropic News',\n        'gizmodo.com': 'Gizmodo',\n        'infoq.cn':\
+          \ 'InfoQ',\n        'engadget.com': 'Engadget',\n        'macstories.net':\
+          \ 'MacStories',\n        'aibase.com': 'AIBase',\n        'unite.ai': 'Unite.AI',\n\
+          \        'technologyreview.com': 'MIT Technology Review',\n        'theverge.com':\
+          \ 'The Verge',\n        # 对于没有明确URL但有名称的信源，可能需要LLM或手动判断\n        '语音之家':\
+          \ '语音之家', # 如果LLM能识别出这个，可以留在这里\n        'APPSO': 'APPSO',\n        '芝能科技':\
+          \ '芝能科技',\n        'axios.com': 'Axios', # 之前的日志中看到过\n    }\n\n    # 初始化卡片模板\n\
+          \    card_template = {\n        \"config\": {\n            \"wide_screen_mode\"\
+          : True\n        },\n        \"header\": {\n            \"template\": \"\
+          blue\",\n            \"title\": {\"tag\": \"plain_text\", \"content\": \"\
+          AI 精选资讯日报\"}\n        },\n        \"elements\": []\n    }\n\n    try:\n\
+          \        parsed_data = None\n        try:\n            clean_arg1 = arg1.strip()\n\
+          \            if clean_arg1.startswith(\"```json\") and clean_arg1.endswith(\"\
+          ```\"):\n                json_str = clean_arg1[7:-3].strip()\n         \
+          \   else:\n                json_str = clean_arg1\n\n            parsed_data\
+          \ = json.loads(json_str)\n        except json.JSONDecodeError:\n       \
+          \     print(f\"DEBUG: arg1 is not valid JSON. Raw arg1: {arg1[:200]}...\"\
+          )\n            error_card = {\n                \"config\": { \"wide_screen_mode\"\
+          : True },\n                \"header\": {\n                    \"template\"\
+          : \"red\",\n                    \"title\": {\"tag\": \"plain_text\", \"\
+          content\": \"AI资讯日报生成失败\"}\n                },\n                \"elements\"\
+          : [\n                    {\n                        \"tag\": \"div\",\n\
+          \                        \"text\": {\n                            \"tag\"\
+          : \"lark_md\",\n                            \"content\": f\"上游LLM输出未能正确解析为JSON。原始输出：{arg1[:100]}...\"\
+          \n                        }\n                    }\n                ]\n\
+          \            }\n            return {\"result\": json.dumps(error_card, ensure_ascii=False)}\n\
+          \n\n        if isinstance(parsed_data, list) and parsed_data:\n        \
+          \    for item in parsed_data:\n                article_url = item.get('url',\
+          \ '')\n                llm_site_name = item.get('site_name', '未知来源') # LLM提供的原始网站名称\n\
+          \                display_site_name = llm_site_name # 默认使用LLM提供的名称\n\n  \
+          \              # 根据 URL 或 LLM 提供的 site_name 查找规范名称\n                found_match\
+          \ = False\n                for url_part, official_name in site_name_map.items():\n\
+          \                    if url_part in article_url: # 优先通过URL匹配\n         \
+          \               display_site_name = official_name\n                    \
+          \    found_match = True\n                        break\n               \
+          \ \n                if not found_match: # 如果URL没有匹配到，尝试匹配LLM提供的site_name\n\
+          \                    for old_name, official_name in site_name_map.items():\n\
+          \                        if old_name == llm_site_name: # 严格匹配LLM提供的site_name\n\
+          \                            display_site_name = official_name\n       \
+          \                     found_match = True\n                            break\n\
+          \n                md_content = []\n                md_content.append(f\"\
+          :GeneralInMeetingBusy: **标题**：**{item.get('title', '无标题')}**\")\n      \
+          \          md_content.append(f\":Alarm: **时间**：{item.get('updatetime', '无时间')}\"\
+          )\n                md_content.append(f\":Status_PrivateMessage: **摘要**：{item.get('content',\
+          \ '无摘要')}\")\n\n                if article_url:\n                    md_content.append(\"\
+          **资讯来源链接：**\")\n                    if not (article_url.startswith('http://')\
+          \ or article_url.startswith('https://') or article_url.startswith('lark://')):\n\
+          \                        article_url = 'https://' + article_url\n      \
+          \              md_content.append(f'[{display_site_name}]({article_url})')\n\
+          \                else:\n                    md_content.append('无原文链接')\n\
+          \                \n                full_md_content = '\\n'.join(md_content)\n\
+          \n                news_element = {\n                    \"tag\": \"div\"\
+          ,\n                    \"text\": {\n                        \"tag\": \"\
+          lark_md\",\n                        \"content\": full_md_content\n     \
+          \               }\n                }\n                card_template[\"elements\"\
+          ].append(news_element)\n\n            card_template[\"elements\"].append({\n\
+          \                \"tag\": \"div\",\n                \"text\": {\n      \
+          \              \"tag\": \"lark_md\",\n                    \"content\": \"\
+          以上是今日人工智能领域的重要资讯精选，希望能帮助您洞察行业前沿动态。\"\n                }\n            })\n\
+          \n        elif isinstance(parsed_data, dict) and \"header\" in parsed_data\
+          \ and \"elements\" in parsed_data:\n            card_template = parsed_data\n\
+          \            print(\"DEBUG: Received error card JSON from previous node.\"\
+          )\n        else:\n            print(f\"DEBUG: LLM returned empty list or\
+          \ unexpected format. Parsed data: {parsed_data}\")\n            card_template\
+          \ = {\n                \"config\": { \"wide_screen_mode\": True },\n   \
+          \             \"header\": {\n                    \"template\": \"red\",\n\
+          \                    \"title\": {\"tag\": \"plain_text\", \"content\": \"\
+          AI资讯日报生成失败\"}\n                },\n                \"elements\": [\n   \
+          \                 {\n                        \"tag\": \"div\",\n       \
+          \                 \"text\": {\n                            \"tag\": \"lark_md\"\
+          ,\n                            \"content\": f\"未能成功生成AI资讯日报。解析结果异常或无有效数据：{str(parsed_data)[:100]}...\"\
+          \n                        }\n                    }\n                ]\n\
+          \            }\n\n        return {\"result\": json.dumps(card_template,\
+          \ ensure_ascii=False)}\n\n    except Exception as e:\n        print(f\"\
+          DEBUG: An unexpected error occurred: {str(e)}\")\n        unknown_error_card\
+          \ = {\n            \"config\": { \"wide_screen_mode\": True },\n       \
+          \     \"header\": {\n                \"template\": \"red\",\n          \
+          \      \"title\": {\"tag\": \"plain_text\", \"content\": \"飞书卡片生成失败：未知错误\"\
+          }\n            },\n            \"elements\": [\n                {\n    \
+          \                \"tag\": \"div\",\n                    \"text\": {\n  \
+          \                      \"tag\": \"lark_md\",\n                        \"\
+          content\": f\"处理飞书卡片时发生未知错误：{str(e)}。原始输入：{arg1[:200]}...\"\n          \
+          \          }\n                }\n            ]\n        }\n        return\
+          \ {\"result\": json.dumps(unknown_error_card, ensure_ascii=False)}"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 消息发送代码
+        type: code
+        variables:
+        - value_selector:
+          - '1749711958280'
+          - processed_json
+          variable: arg1
+      height: 52
+      id: '1744772060516'
+      position:
+        x: 2185.599833805928
+        y: 402.67971893758573
+      positionAbsolute:
+        x: 2185.599833805928
+        y: 402.67971893758573
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs: []
+        selected: false
+        title: 结束
+        type: end
+      height: 52
+      id: '1744772638401'
+      position:
+        x: 2801.4539725173204
+        y: 402.67971893758573
+      positionAbsolute:
+        x: 2801.4539725173204
+        y: 402.67971893758573
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the message receiver, the ID type is consistent with
+              the value of the query parameter receive_id_type.
+            ja_JP: The ID of the message receiver, the ID type is consistent with
+              the value of the query parameter receive_id_type.
+            pt_BR: The ID of the message receiver, the ID type is consistent with
+              the value of the query parameter receive_id_type.
+            zh_Hans: 消息接收者的 ID，ID 类型与查询参数 receive_id_type 的取值一致。
+          label:
+            en_US: receive_id
+            ja_JP: receive_id
+            pt_BR: receive_id
+            zh_Hans: 消息接收者的 ID
+          llm_description: 消息接收者的 ID，ID 类型与查询参数 receive_id_type 的取值一致。
+          max: null
+          min: null
+          name: receive_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The ID type of the message receiver, optional values are open_id,
+              union_id, user_id, email, chat_id, with a default value of open_id.
+            ja_JP: The ID type of the message receiver, optional values are open_id,
+              union_id, user_id, email, chat_id, with a default value of open_id.
+            pt_BR: The ID type of the message receiver, optional values are open_id,
+              union_id, user_id, email, chat_id, with a default value of open_id.
+            zh_Hans: 消息接收者的 ID 类型，可选值有 open_id、union_id、user_id、email、chat_id，默认值为
+              open_id。
+          label:
+            en_US: receive_id_type
+            ja_JP: receive_id_type
+            pt_BR: receive_id_type
+            zh_Hans: 消息接收者的 ID 类型
+          llm_description: 消息接收者的 ID 类型，可选值有 open_id、union_id、user_id、email、chat_id，默认值为
+            open_id。
+          max: null
+          min: null
+          name: receive_id_type
+          options:
+          - label:
+              en_US: open_id
+              ja_JP: open_id
+              pt_BR: open_id
+              zh_Hans: open_id
+            value: open_id
+          - label:
+              en_US: union_id
+              ja_JP: union_id
+              pt_BR: union_id
+              zh_Hans: union_id
+            value: union_id
+          - label:
+              en_US: user_id
+              ja_JP: user_id
+              pt_BR: user_id
+              zh_Hans: user_id
+            value: user_id
+          - label:
+              en_US: email
+              ja_JP: email
+              pt_BR: email
+              zh_Hans: email
+            value: email
+          - label:
+              en_US: chat_id
+              ja_JP: chat_id
+              pt_BR: chat_id
+              zh_Hans: chat_id
+            value: chat_id
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Message type. Optional values are text, post, image, file, audio,
+              media, sticker, interactive, share_chat, share_user, system.
+            ja_JP: Message type. Optional values are text, post, image, file, audio,
+              media, sticker, interactive, share_chat, share_user, system.
+            pt_BR: Message type. Optional values are text, post, image, file, audio,
+              media, sticker, interactive, share_chat, share_user, system.
+            zh_Hans: 消息类型。可选值有：text、post、image、file、audio、media、sticker、interactive、share_chat、share_user、system。
+          label:
+            en_US: msg_type
+            ja_JP: msg_type
+            pt_BR: msg_type
+            zh_Hans: 消息类型
+          llm_description: 消息类型。可选值有：text、post、image、file、audio、media、sticker、interactive、share_chat、share_user、system。
+          max: null
+          min: null
+          name: msg_type
+          options:
+          - label:
+              en_US: text
+              ja_JP: text
+              pt_BR: text
+              zh_Hans: 文本
+            value: text
+          - label:
+              en_US: interactive
+              ja_JP: interactive
+              pt_BR: interactive
+              zh_Hans: 卡片
+            value: interactive
+          - label:
+              en_US: post
+              ja_JP: post
+              pt_BR: post
+              zh_Hans: 富文本
+            value: post
+          - label:
+              en_US: image
+              ja_JP: image
+              pt_BR: image
+              zh_Hans: 图片
+            value: image
+          - label:
+              en_US: file
+              ja_JP: file
+              pt_BR: file
+              zh_Hans: 文件
+            value: file
+          - label:
+              en_US: audio
+              ja_JP: audio
+              pt_BR: audio
+              zh_Hans: 语音
+            value: audio
+          - label:
+              en_US: media
+              ja_JP: media
+              pt_BR: media
+              zh_Hans: 视频
+            value: media
+          - label:
+              en_US: sticker
+              ja_JP: sticker
+              pt_BR: sticker
+              zh_Hans: 表情包
+            value: sticker
+          - label:
+              en_US: share_chat
+              ja_JP: share_chat
+              pt_BR: share_chat
+              zh_Hans: 分享群名片
+            value: share_chat
+          - label:
+              en_US: share_user
+              ja_JP: share_user
+              pt_BR: share_user
+              zh_Hans: 分享个人名片
+            value: share_user
+          - label:
+              en_US: system
+              ja_JP: system
+              pt_BR: system
+              zh_Hans: 系统消息
+            value: system
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Message content, a JSON structure serialized string.
+            ja_JP: Message content, a JSON structure serialized string.
+            pt_BR: Message content, a JSON structure serialized string.
+            zh_Hans: 消息内容，JSON 结构序列化后的字符串。
+          label:
+            en_US: content
+            ja_JP: content
+            pt_BR: content
+            zh_Hans: 消息内容
+          llm_description: 消息内容，JSON 结构序列化后的字符串。
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          content: ''
+          msg_type: ''
+          receive_id: ''
+          receive_id_type: ''
+        provider_id: langgenius/ixf-im/ixf-im
+        provider_name: langgenius/ixf-im/ixf-im
+        provider_type: builtin
+        selected: false
+        title: 发送机器人消息
+        tool_configurations:
+          msg_type:
+            type: constant
+            value: interactive
+          receive_id_type:
+            type: constant
+            value: user_id
+        tool_label: 发送机器人消息
+        tool_name: send_bot_message
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: "{\n  \"header\": {\n    \"template\": \"blue\",\n    \"title\"\
+              : {\n      \"tag\": \"plain_text\",\n      \"content\": \"卡片发送失败\"\n\
+              \    }\n  },\n  \"elements\": [\n    {\n      \"tag\": \"div\",\n  \
+              \    \"text\": {\n        \"tag\": \"lark_md\",\n        \"content\"\
+              : \"超时\"\n      }\n    }\n  ]\n}"
+          receive_id:
+            type: mixed
+            value: xiangli65
+        type: tool
+      height: 114
+      id: '1744952858993'
+      position:
+        x: 1604.4909033620495
+        y: 79.24945867870383
+      positionAbsolute:
+        x: 1604.4909033620495
+        y: 79.24945867870383
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            ja_JP: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            pt_BR: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            zh_Hans: The document's unique id. Using this parameter it will return
+              just one document, if found.
+          label:
+            en_US: id
+            ja_JP: id
+            pt_BR: id
+            zh_Hans: id
+          llm_description: The document's unique id. Using this parameter it will
+            return just one document, if found.
+          max: null
+          min: null
+          name: id
+          options: []
+          placeholder:
+            en_US: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            ja_JP: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            pt_BR: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            zh_Hans: The document's unique id. Using this parameter it will return
+              just one document, if found.
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Fetch only documents updated after this date
+            ja_JP: Fetch only documents updated after this date
+            pt_BR: Fetch only documents updated after this date
+            zh_Hans: Fetch only documents updated after this date
+          label:
+            en_US: updatedAfter
+            ja_JP: updatedAfter
+            pt_BR: updatedAfter
+            zh_Hans: updatedAfter
+          llm_description: Fetch only documents updated after this date
+          max: null
+          min: null
+          name: updatedAfter
+          options: []
+          placeholder:
+            en_US: Fetch only documents updated after this date
+            ja_JP: Fetch only documents updated after this date
+            pt_BR: Fetch only documents updated after this date
+            zh_Hans: Fetch only documents updated after this date
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The document's location
+            ja_JP: The document's location
+            pt_BR: The document's location
+            zh_Hans: The document's location
+          label:
+            en_US: location
+            ja_JP: location
+            pt_BR: location
+            zh_Hans: location
+          llm_description: The document's location
+          max: null
+          min: null
+          name: location
+          options: []
+          placeholder:
+            en_US: The document's location
+            ja_JP: The document's location
+            pt_BR: The document's location
+            zh_Hans: The document's location
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The document's category
+            ja_JP: The document's category
+            pt_BR: The document's category
+            zh_Hans: The document's category
+          label:
+            en_US: category
+            ja_JP: category
+            pt_BR: category
+            zh_Hans: category
+          llm_description: The document's category
+          max: null
+          min: null
+          name: category
+          options: []
+          placeholder:
+            en_US: The document's category
+            ja_JP: The document's category
+            pt_BR: The document's category
+            zh_Hans: The document's category
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            ja_JP: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            pt_BR: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            zh_Hans: A string returned by a previous request to this endpoint. Use
+              it to get the next page of documents if there are too many for one request.
+          label:
+            en_US: pageCursor
+            ja_JP: pageCursor
+            pt_BR: pageCursor
+            zh_Hans: pageCursor
+          llm_description: A string returned by a previous request to this endpoint.
+            Use it to get the next page of documents if there are too many for one
+            request.
+          max: null
+          min: null
+          name: pageCursor
+          options: []
+          placeholder:
+            en_US: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            ja_JP: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            pt_BR: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            zh_Hans: A string returned by a previous request to this endpoint. Use
+              it to get the next page of documents if there are too many for one request.
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            ja_JP: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            pt_BR: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            zh_Hans: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+          label:
+            en_US: withHtmlContent
+            ja_JP: withHtmlContent
+            pt_BR: withHtmlContent
+            zh_Hans: withHtmlContent
+          llm_description: Include the html_content field in each document's data.
+            Please note that enabling this feature may slightly increase request processing
+            time.
+          max: null
+          min: null
+          name: withHtmlContent
+          options: []
+          placeholder:
+            en_US: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            ja_JP: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            pt_BR: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            zh_Hans: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          category: ''
+          id: ''
+          location: ''
+          pageCursor: ''
+          updatedAfter: ''
+          withHtmlContent: ''
+        provider_id: c4163608-a243-4a3e-a56d-d5487f41a5c7
+        provider_name: RSS订阅工具
+        provider_type: api
+        selected: false
+        title: listDocuments
+        tool_configurations: {}
+        tool_description: Retrieve documents with optional filtering
+        tool_label: listDocuments
+        tool_name: listDocuments
+        tool_node_version: '2'
+        tool_parameters:
+          location:
+            type: mixed
+            value: feed
+          updatedAfter:
+            type: mixed
+            value: '{{#1749708266915.result#}}'
+        type: tool
+      height: 52
+      id: '1749708219755'
+      position:
+        x: 623.2965864705077
+        y: 180.39370557663256
+      positionAbsolute:
+        x: 623.2965864705077
+        y: 180.39370557663256
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import datetime\n\ndef main() -> dict:\n    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))\n\
+          \    delta = datetime.timedelta(weeks=1)\n    past = now - delta\n    iso_format\
+          \ = past.isoformat(timespec='microseconds')\n    return {'result': iso_format} "
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables: []
+      height: 52
+      id: '1749708266915'
+      position:
+        x: 323.29658647050763
+        y: 180.39370557663256
+      positionAbsolute:
+        x: 323.29658647050763
+        y: 180.39370557663256
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(llm_raw_output: str) -> dict:\n    try:\n \
+          \       # 尝试清理可能的Markdown代码块标记\n        if llm_raw_output.strip().startswith(\"\
+          ```json\") and llm_raw_output.strip().endswith(\"```\"):\n            json_str\
+          \ = llm_raw_output.strip()[7:-3].strip() # 移除```json和```\n        else:\n\
+          \            json_str = llm_raw_output.strip()\n\n        # 尝试解析JSON\n \
+          \       parsed_data = json.loads(json_str)\n\n        # 确保即使是空列表也返回有效JSON\n\
+          \        if not isinstance(parsed_data, list):\n            # 如果LLM返回的不是列表，可能是因为没有内容，或者格式错误\n\
+          \            # 返回一个默认的空列表JSON\n            return {\"processed_json\": json.dumps([],\
+          \ ensure_ascii=False)}\n\n        return {\"processed_json\": json_str}\n\
+          \n    except json.JSONDecodeError as e:\n        # JSON 解析失败，返回一个默认的、包含错误信息的卡片JSON\n\
+          \        error_message = f\"LLM输出的JSON解析失败：{str(e)}。原始输出：{llm_raw_output[:200]}...\"\
+          \ # 截取部分原始输出方便调试\n        error_card_json = {\n            \"header\": {\n\
+          \                \"template\": \"red\",\n                \"title\": {\"\
+          tag\": \"plain_text\", \"content\": \"AI资讯日报生成失败\"}\n            },\n  \
+          \          \"elements\": [\n                {\n                    \"tag\"\
+          : \"div\",\n                    \"text\": {\n                        \"\
+          tag\": \"lark_md\",\n                        \"content\": error_message\n\
+          \                    }\n                }\n            ]\n        }\n  \
+          \      return {\"processed_json\": json.dumps(error_card_json, ensure_ascii=False)}\n\
+          \    except Exception as e:\n        # 捕获其他意外错误\n        other_error_message\
+          \ = f\"LLM输出预处理发生未知错误：{str(e)}。原始输出：{llm_raw_output[:200]}...\"\n      \
+          \  other_error_card_json = {\n            \"header\": {\n              \
+          \  \"template\": \"red\",\n                \"title\": {\"tag\": \"plain_text\"\
+          , \"content\": \"AI资讯日报生成失败\"}\n            },\n            \"elements\"\
+          : [\n                {\n                    \"tag\": \"div\",\n        \
+          \            \"text\": {\n                        \"tag\": \"lark_md\",\n\
+          \                        \"content\": other_error_message\n            \
+          \        }\n                }\n            ]\n        }\n        return\
+          \ {\"processed_json\": json.dumps(other_error_card_json, ensure_ascii=False)}"
+        code_language: python3
+        desc: ''
+        outputs:
+          processed_json:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1744771995513'
+          - text
+          variable: llm_raw_output
+      height: 52
+      id: '1749711958280'
+      position:
+        x: 1891.5397251732031
+        y: 402.67971893758573
+      positionAbsolute:
+        x: 1891.5397251732031
+        y: 402.67971893758573
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(raw_documents_output: str) -> dict:\n    print(f\"\
+          DEBUG: START OF '解析文章列表' NODE\")\n    print(f\"DEBUG: Raw input: '{raw_documents_output}'\"\
+          ) # 直接打印原始输入，避免在None上切片\n\n    try:\n        if raw_documents_output is\
+          \ None: # 明确检查是否为 None\n            print(\"DEBUG: raw_documents_output\
+          \ is None. Returning empty list.\")\n            return {\"parsed_articles\"\
+          : []}\n\n        # 尝试清理可能的Markdown代码块标记\n        clean_raw_output = raw_documents_output.strip()\n\
+          \        if clean_raw_output.startswith(\"```json\") and clean_raw_output.endswith(\"\
+          ```\"):\n            json_str = clean_raw_output[7:-3].strip() # 移除```json和```\n\
+          \        else:\n            json_str = clean_raw_output\n\n        # 尝试解析JSON\n\
+          \        parsed_list_documents_output = json.loads(json_str)\n        print(f\"\
+          DEBUG: Successfully parsed raw_documents_output.\")\n\n        # 添加检查，确保parsed_list_documents_output是字典类型，否则返回空列表\n\
+          \        if not isinstance(parsed_list_documents_output, dict):\n      \
+          \      print(f\"DEBUG: Parsed data is not a dictionary. Type: {type(parsed_list_documents_output)}.\
+          \ Returning empty list.\")\n            return {\"parsed_articles\": []}\n\
+          \n        articles = parsed_list_documents_output.get(\"results\", [])\n\
+          \        print(f\"DEBUG: Extracted {len(articles)} articles BEFORE truncation\
+          \ and cleaning.\")\n\n        # 打印第一篇文章的完整结构，以便检查字段名\n        if articles:\n\
+          \            print(f\"DEBUG: First article raw data: {json.dumps(articles[0],\
+          \ indent=2, ensure_ascii=False)}\")\n        else:\n            print(\"\
+          DEBUG: No articles found in 'results'.\")\n\n        # *** 对每个文章的字段进行预处理，将\
+          \ None 转换为 \"\" ***\n        cleaned_articles = []\n        for article\
+          \ in articles:\n            # 确保关键字段是字符串，即使它们是 None 或 \"\"\n           \
+          \ article['title'] = article.get('title') or \"\" # 如果 title 是 None 或空，则为\
+          \ \"\"\n            article['summary'] = article.get('summary') or \"\"\
+          \ # 如果 summary 是 None 或空，则为 \"\"\n            article['content'] = article.get('content')\
+          \ or \"\" # 如果 content 是 None 或空，则为 \"\"\n            \n            # ---\
+          \ 重点检查这里 ---\n            # 获取原始链接。如果 'source_url' 不存在或为空，尝试 'url' 字段作为备用（如果url是Readwise原始url）\n\
+          \            # 最好的方式是确认 listDocuments 实际输出的字段名\n            \n         \
+          \   # 先尝试 'source_url'\n            current_source_url = article.get('source_url')\n\
+          \            if not current_source_url: # 如果 source_url 不存在或为空，则尝试 'url'\n\
+          \                current_source_url = article.get('url') # 注意：这里的 'url'\
+          \ 可能是 Readwise 链接\n\n            article['source_url'] = current_source_url\
+          \ or \"\" # 确保最终 source_url 也是字符串，如果为空就为 \"\"\n            article['url']\
+          \ = article.get('url') or \"\" # 保持 Readwise 的 URL 不变\n            \n  \
+          \          cleaned_articles.append(article)\n\n        # 截断列表，只保留前30个元素（符合Dify的输出限制）\n\
+          \        articles_to_process = cleaned_articles[:30]\n        print(f\"\
+          DEBUG: Extracted {len(articles_to_process)} articles AFTER truncation and\
+          \ cleaning (max 30).\")\n\n        return {\"parsed_articles\": articles_to_process}\n\
+          \n    except json.JSONDecodeError as e:\n        error_message = f\"解析 listDocuments\
+          \ 输出失败 (JSONDecodeError): {str(e)}. 原始输入: '{raw_documents_output[:200] if\
+          \ raw_documents_output else 'None'}...'\"\n        print(f\"DEBUG: {error_message}\"\
+          )\n        return {\"parsed_articles\": []}\n    except Exception as e:\n\
+          \        error_message = f\"解析文章列表时发生未知错误: {str(e)}. 原始输入: '{raw_documents_output[:200]\
+          \ if raw_documents_output else 'None'}...'\"\n        print(f\"DEBUG: {error_message}\"\
+          )\n        return {\"parsed_articles\": []}\n    finally:\n        print(\"\
+          DEBUG: END OF '解析文章列表' NODE\")"
+        code_language: python3
+        desc: ''
+        outputs:
+          parsed_articles:
+            children: null
+            type: array[object]
+        selected: false
+        title: 解析文章列表
+        type: code
+        variables:
+        - value_selector:
+          - '1753319912584'
+          - text
+          value_type: string
+          variable: raw_documents_output
+      height: 52
+      id: '1749712871146'
+      position:
+        x: 1114.1778076212424
+        y: 402.67971893758573
+      positionAbsolute:
+        x: 1114.1778076212424
+        y: 402.67971893758573
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            ja_JP: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            pt_BR: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            zh_Hans: The document's unique id. Using this parameter it will return
+              just one document, if found.
+          label:
+            en_US: id
+            ja_JP: id
+            pt_BR: id
+            zh_Hans: id
+          llm_description: The document's unique id. Using this parameter it will
+            return just one document, if found.
+          max: null
+          min: null
+          name: id
+          options: []
+          placeholder:
+            en_US: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            ja_JP: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            pt_BR: The document's unique id. Using this parameter it will return just
+              one document, if found.
+            zh_Hans: The document's unique id. Using this parameter it will return
+              just one document, if found.
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Fetch only documents updated after this date
+            ja_JP: Fetch only documents updated after this date
+            pt_BR: Fetch only documents updated after this date
+            zh_Hans: Fetch only documents updated after this date
+          label:
+            en_US: updatedAfter
+            ja_JP: updatedAfter
+            pt_BR: updatedAfter
+            zh_Hans: updatedAfter
+          llm_description: Fetch only documents updated after this date
+          max: null
+          min: null
+          name: updatedAfter
+          options: []
+          placeholder:
+            en_US: Fetch only documents updated after this date
+            ja_JP: Fetch only documents updated after this date
+            pt_BR: Fetch only documents updated after this date
+            zh_Hans: Fetch only documents updated after this date
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The document's location
+            ja_JP: The document's location
+            pt_BR: The document's location
+            zh_Hans: The document's location
+          label:
+            en_US: location
+            ja_JP: location
+            pt_BR: location
+            zh_Hans: location
+          llm_description: The document's location
+          max: null
+          min: null
+          name: location
+          options: []
+          placeholder:
+            en_US: The document's location
+            ja_JP: The document's location
+            pt_BR: The document's location
+            zh_Hans: The document's location
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The document's category
+            ja_JP: The document's category
+            pt_BR: The document's category
+            zh_Hans: The document's category
+          label:
+            en_US: category
+            ja_JP: category
+            pt_BR: category
+            zh_Hans: category
+          llm_description: The document's category
+          max: null
+          min: null
+          name: category
+          options: []
+          placeholder:
+            en_US: The document's category
+            ja_JP: The document's category
+            pt_BR: The document's category
+            zh_Hans: The document's category
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            ja_JP: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            pt_BR: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            zh_Hans: A string returned by a previous request to this endpoint. Use
+              it to get the next page of documents if there are too many for one request.
+          label:
+            en_US: pageCursor
+            ja_JP: pageCursor
+            pt_BR: pageCursor
+            zh_Hans: pageCursor
+          llm_description: A string returned by a previous request to this endpoint.
+            Use it to get the next page of documents if there are too many for one
+            request.
+          max: null
+          min: null
+          name: pageCursor
+          options: []
+          placeholder:
+            en_US: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            ja_JP: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            pt_BR: A string returned by a previous request to this endpoint. Use it
+              to get the next page of documents if there are too many for one request.
+            zh_Hans: A string returned by a previous request to this endpoint. Use
+              it to get the next page of documents if there are too many for one request.
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            ja_JP: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            pt_BR: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            zh_Hans: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+          label:
+            en_US: withHtmlContent
+            ja_JP: withHtmlContent
+            pt_BR: withHtmlContent
+            zh_Hans: withHtmlContent
+          llm_description: Include the html_content field in each document's data.
+            Please note that enabling this feature may slightly increase request processing
+            time.
+          max: null
+          min: null
+          name: withHtmlContent
+          options: []
+          placeholder:
+            en_US: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            ja_JP: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            pt_BR: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+            zh_Hans: Include the html_content field in each document's data. Please
+              note that enabling this feature may slightly increase request processing
+              time.
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          category: ''
+          id: ''
+          location: ''
+          pageCursor: ''
+          updatedAfter: ''
+          withHtmlContent: ''
+        provider_id: 1c030be1-c40a-480e-ba6b-d886da305c0d
+        provider_name: New_信源
+        provider_type: api
+        selected: false
+        title: listDocuments
+        tool_configurations: {}
+        tool_description: Retrieve documents with optional filtering
+        tool_label: listDocuments
+        tool_name: listDocuments
+        tool_node_version: '2'
+        tool_parameters:
+          category:
+            type: mixed
+            value: null
+          id:
+            type: mixed
+            value: ''
+          location:
+            type: mixed
+            value: feed
+          pageCursor:
+            type: mixed
+            value: ''
+          updatedAfter:
+            type: mixed
+            value: '{{#1749708266915.result#}}'
+          withHtmlContent:
+            type: constant
+            value: null
+        type: tool
+      height: 52
+      id: '1753319912584'
+      position:
+        x: 623.2965864705077
+        y: 597.2709651241313
+      positionAbsolute:
+        x: 623.2965864705077
+        y: 597.2709651241313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -500.5281696277772
+      y: 251.98007504104547
+      zoom: 0.7578582832552011
+  rag_pipeline_variables: []
